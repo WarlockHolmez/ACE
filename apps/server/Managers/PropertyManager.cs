@@ -817,6 +817,8 @@ public static class DefaultPropertyManager
 
         ("road_speed_buff", new Property<bool>(true, "if TRUE, players receive a run speed buff while travelling on wilderness roads")),
 
+        ("olthoi_muster", new Property<bool>(false, "(non-retail function) if TRUE, the OlthoiMuster event is on while all three Olthoi North camps are Well-supplied")),
+        ("olthoi_assault", new Property<bool>(false, "(non-retail function) if TRUE, the Fists assault Olthoi North at the top of every hour while all three camps are Greatly supplied. Needs its events and creatures")),
         ("frigid_damage", new Property<bool>(true, "if TRUE, players standing on snow terrain above elevation 200 take Frigid damage each heartbeat")),
 
         ("ps_global", new Property<bool>(true, "(non-retail function) if TRUE, portal storms happen in resonance zones that have them. FALSE stops every one")),
@@ -878,6 +880,11 @@ public static class DefaultPropertyManager
         ("rested_xp_end_level", new Property<long>(50, "(non-retail function) the level a character stops building up rested experience at: from it on nothing more builds up, though what they have still spends. 0 for no end. See rested_xp")),
         ("rested_xp_min_level", new Property<long>(10, "(non-retail function) the level a character starts building up rested experience at: below it nothing builds up, in town or logged out, so new characters bank none. See rested_xp")),
         ("max_level", new Property<long>(275, "Set the max character level.")),
+        ("olthoi_assault_front_kills", new Property<long>(60, "(non-retail function) kills that win a front of the Olthoi North Assault")),
+        ("olthoi_assault_front_minutes", new Property<long>(15, "(non-retail function) minutes to win the fronts of the Olthoi North Assault")),
+        ("olthoi_assault_guard_minutes", new Property<long>(15, "(non-retail function) minutes to kill the Matron Guards of the Olthoi North Assault")),
+        ("olthoi_assault_rout_minutes", new Property<long>(30, "(non-retail function) minutes the rout lasts after a won Olthoi North Assault")),
+        ("olthoi_assault_spell", new Property<long>(0, "(non-retail function) the spell everyone with credit gets for a won Olthoi North Assault. 0 for none")),
         ("soft_level_cap", new Property<long>(50, "Set the 'soft' level cap (current highest possible level of monsters)")),
         ("playtest_starting_level", new Property<long>(0, "Set the starting level for newly created characters. If above 1, also spawns new characters in Hotel Swank.")),
         ("monster_visual_awareness_range", new Property<long>(30, "Set outdoors monster visual range.")),
@@ -940,6 +947,8 @@ public static class DefaultPropertyManager
         ("vitae_penalty", new Property<double>(0.05, "the amount of vitae penalty a player gets per death")),
         ("vitae_penalty_max", new Property<double>(0.40, "the maximum vitae penalty a player can have")),
         ("void_pvp_modifier", new Property<double>(0.5, "Scales the amount of damage players take from Void Magic. Defaults to 0.5, as per retail. For earlier content where DRR isn't as readily available, this can be adjusted for balance.")),
+        ("olthoi_assault_guard_credit", new Property<double>(10, "(non-retail function) how many front kills a Matron Guard counts for in the credit of the Olthoi North Assault")),
+        ("olthoi_assault_min_credit", new Property<double>(3, "(non-retail function) the credit, in whole kills, that earns the reward of the Olthoi North Assault")),
         ("xp_modifier", new Property<double>(1.0, "scales the amount of xp received by players")),
         ("rested_xp_bonus", new Property<double>(1.0, "(non-retail function) how much more experience kills earn while a player has rested experience, which the extra is taken from: 1.0 doubles it. See rested_xp")),
         ("rested_xp_offline_rate", new Property<double>(0.5, "(non-retail function) how fast rested experience builds up while a player is logged out, as a share of the rate resting in a town: 0.5 is half, 1 the same, 0 none. See rested_xp")),
@@ -962,6 +971,8 @@ public static class DefaultPropertyManager
         ("capstone_instanced_dungeons", new Property<string>("*", "Capstone dungeons that open as a private instance for each fellowship, not as one of their numbered copies. * is every one (the default), or a comma separated list of dungeon names as they are in the AssignCapstoneDungeon emote. Empty means every dungeon uses its copies.")),
         ("dat_older_warning_msg", new Property<string>("Your DAT files are incomplete.\nThis server does not support dynamic DAT updating at this time.\nPlease visit https://emulator.ac/how-to-play to download the complete DAT files.", "Warning message displayed (if show_dat_warning is true) to player if client attempts DAT download from server")),
         ("dat_newer_warning_msg", new Property<string>("Your DAT files are newer than expected.\nPlease visit https://emulator.ac/how-to-play to download the correct DAT files.", "Warning message displayed (if show_dat_warning is true) to player if client connects to this server")),
+        ("death_persistent_spells", new Property<string>("", "(non-retail function) ids of spells that stay on a player through death, separated by commas")),
+        ("olthoi_damage_spells", new Property<string>("", "(non-retail function) spells that add damage to olthoi while a player has them, with how much: \"6900:0.05, 6901:0.075\". The best one counts")),
         ("popup_header", new Property<string>("Welcome to Asheron's Call!", "Welcome message displayed when you log in")),
         ("popup_welcome", new Property<string>("To begin your training, speak to the Society Greeter. Walk up to the Society Greeter using the 'W' key, then double-click on her to initiate a conversation.", "Welcome message popup in training halls")),
         ("popup_welcome_olthoi", new Property<string>("Welcome to the Olthoi hive! Be sure to talk to the Olthoi Queen to receive the Olthoi protections granted by the energies of the hive.", "Welcome message displayed on the first login for an Olthoi Player")),

@@ -87,6 +87,8 @@ partial class Creature
             OnDeath_HandleKillTask(KillQuest3);
         }
 
+        OlthoiAssaultManager.OnKill(this);
+
         if (!IsOnNoDeathXPLandblock)
         {
             OnDeath_GrantXP();
