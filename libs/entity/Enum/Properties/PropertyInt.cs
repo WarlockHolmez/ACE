@@ -1436,6 +1436,11 @@ public enum PropertyInt : ushort
     [AssessmentProperty]
     Tier = 560,
 
+    /// <summary>
+    /// On a creature: how many harmless hits, like snowballs, knock it out. See SnowballHit.
+    /// </summary>
+    HitsToKnockDown = 564,
+
     PCAPRecordedAutonomousMovement = 8007,
     PCAPRecordedMaxVelocityEstimated = 8030,
     PCAPRecordedPlacement = 8041,

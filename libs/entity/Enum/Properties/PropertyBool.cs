@@ -430,6 +430,11 @@ public enum PropertyBool : ushort
     /// </summary>
     ArenaGear = 196,
 
+    /// <summary>
+    /// On something thrown: a hit does no damage but counts, like a snowball. See SnowballHit.
+    /// </summary>
+    HarmlessHit = 199,
+
     /* custom */
     LinkedPortalOneSummon = 9001,
     LinkedPortalTwoSummon = 9002,
