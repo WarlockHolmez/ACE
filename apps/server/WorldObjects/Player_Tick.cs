@@ -476,6 +476,7 @@ partial class Player
 
         base.Heartbeat(currentUnixTime);
         ResonanceManager.Zones?.TryHandlePlayer(this, currentUnixTime);
+        ShroudedRegionTick(currentUnixTime);
     }
 
     public static float MaxSpeed = 50;
