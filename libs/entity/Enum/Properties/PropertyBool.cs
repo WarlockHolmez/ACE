@@ -430,6 +430,12 @@ public enum PropertyBool : ushort
     /// </summary>
     ArenaGear = 196,
 
+    /// <summary>
+    /// On a creature with no death treasure: it can still drop one crafting material of its kind, at creature_part_bonus_chance
+    /// and its own tier
+    /// </summary>
+    DropsCreaturePart = 198,
+
     /* custom */
     LinkedPortalOneSummon = 9001,
     LinkedPortalTwoSummon = 9002,
