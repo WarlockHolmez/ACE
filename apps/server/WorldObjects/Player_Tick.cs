@@ -309,6 +309,12 @@ partial class Player
             return;
         }
 
+        // last, so protection is worth as much as it is at level 50
+        if (PropertyManager.GetBool("frigid_shrouded_scaling").Item && IsShrouded())
+        {
+            rawDamage *= LevelScaling.GetFrigidDamageScalar(Level ?? 1);
+        }
+
         var damage = (int)Math.Ceiling(rawDamage);
 
         //_log.Information(

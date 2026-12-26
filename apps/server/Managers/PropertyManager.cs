@@ -820,6 +820,7 @@ public static class DefaultPropertyManager
         ("frigid_damage", new Property<bool>(true, "if TRUE, players standing on snow terrain above elevation 200 take Frigid damage each heartbeat")),
 
         ("ps_global", new Property<bool>(true, "(non-retail function) if TRUE, portal storms happen in resonance zones that have them. FALSE stops every one")),
+        ("frigid_shrouded_scaling", new Property<bool>(false, "(non-retail function) if TRUE, the frigid air takes the same share of health from a Shrouded player as it would at level 50. See frigid_damage")),
         ("sz_global", new Property<bool>(true, "(non-retail function) if TRUE, shroud zones are active in resonance zones that have them. FALSE turns every one off")),
         ("use_cloak_proc_custom_scale", new Property<bool>(false, "if TRUE, cloaks proc at the rates cloak_cooldown_seconds, cloak_max_proc_base, cloak_min_proc_base and cloak_max_proc_damage_percentage set, instead of ACE's own formula (5 second cooldown, 25% top chance, 15% for -200 cloaks). This affects cloaks with any proc, including -200")),
 
