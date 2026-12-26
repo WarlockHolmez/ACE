@@ -942,6 +942,7 @@ public static class DefaultPropertyManager
         ("vitae_penalty", new Property<double>(0.05, "the amount of vitae penalty a player gets per death")),
         ("vitae_penalty_max", new Property<double>(0.40, "the maximum vitae penalty a player can have")),
         ("void_pvp_modifier", new Property<double>(0.5, "Scales the amount of damage players take from Void Magic. Defaults to 0.5, as per retail. For earlier content where DRR isn't as readily available, this can be adjusted for balance.")),
+        ("olthoi_debuff_discovery_per_stack", new Property<double>(0.01, "(non-retail function) how much each stack of an Olthoi North debuff adds to an olthoi's own drops and XP: 0.01 is 1%. Raise it together with the debuff spells")),
         ("xp_modifier", new Property<double>(1.0, "scales the amount of xp received by players")),
         ("rested_xp_bonus", new Property<double>(1.0, "(non-retail function) how much more experience kills earn while a player has rested experience, which the extra is taken from: 1.0 doubles it. See rested_xp")),
         ("rested_xp_offline_rate", new Property<double>(0.5, "(non-retail function) how fast rested experience builds up while a player is logged out, as a share of the rate resting in a town: 0.5 is half, 1 the same, 0 none. See rested_xp")),
