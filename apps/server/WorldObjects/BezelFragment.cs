@@ -127,6 +127,18 @@ public class BezelFragment : Stackable
             return;
         }
 
+        if (target.Wielder != null)
+        {
+            player.Session.Network.EnqueueSend(
+                new GameMessageSystemChat(
+                    $"You must unequip the {target.NameWithMaterial} before adding a socket to it.",
+                    ChatMessageType.Craft
+                )
+            );
+            player.SendUseDoneEvent();
+            return;
+        }
+
         if (!RecipeManager.VerifyUse(player, source, target, true))
         {
             if (!confirmed)
@@ -143,9 +155,16 @@ public class BezelFragment : Stackable
             return;
         }
 
-        if (target.Workmanship == null || target.Tier == null)
+        // the cost only depends on workmanship; some older items have no Tier saved
+        if (target.Workmanship == null)
         {
-            player.SendUseDoneEvent(WeenieError.YouDoNotPassCraftingRequirements);
+            player.Session.Network.EnqueueSend(
+                new GameMessageSystemChat(
+                    $"The {target.NameWithMaterial} has no workmanship, so a socket cannot be added to it.",
+                    ChatMessageType.Craft
+                )
+            );
+            player.SendUseDoneEvent();
             return;
         }
 
